@@ -1,8 +1,13 @@
 import streamlit
 import pickle
 import numpy
-
-loaded_model = pickle.load(open('trained_lrmodel.sav','rb'))
+@st.cache_resource
+def load_model():
+    with open("trained_lrmodel.sav", "rb") as f:
+        return pickle.load(f)
+loaded_model = load_model()
+# loaded_model = load_model()
+# loaded_model = pickle.load(open('trained_lrmodel.sav','rb'))
 #create function to handle predicition
 def microwave_fault_prediction (user_input_data):
     #convert to array
